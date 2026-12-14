@@ -3,6 +3,7 @@
 [![Kubernetes](https://img.shields.io/badge/Kubernetes-1.28%2B-blue.svg?logo=kubernetes)](https://kubernetes.io/)
 [![Argo Rollouts](https://img.shields.io/badge/Argo%20Rollouts-Progressive%20Delivery-orange.svg?logo=argo)](https://argoproj.github.io/argo-rollouts/)
 [![Prometheus](https://img.shields.io/badge/Prometheus-Golden%20Signals-red.svg?logo=prometheus)](https://prometheus.io/)
+[![CI Pipeline](https://github.com/code-with-rv/sre-progressive-canary/actions/workflows/ci.yml/badge.svg)](https://github.com/code-with-rv/sre-progressive-canary/actions/workflows/ci.yml)
 
 A hands-on reference implementation of **progressive canary delivery with automatic, SLO-based rollback**.
 
@@ -33,7 +34,7 @@ flowchart TD
         Stable -->|Exposes /metrics| Prom
 
         Argo -->|Evaluates AnalysisRun every 15s| Prom
-        Prom -.->|Error rate > 1% or p95 > 500ms| Argo
+        Prom -->|Error rate > 1% or p95 > 500ms| Argo
     end
 
     subgraph Remediation["Automated Outcome"]
@@ -72,7 +73,7 @@ metrics:
   - name: error-rate
     interval: 15s
     count: 8
-    failureLimit: 1            # rollout aborts when failures exceed 1 (2nd failure)
+    failureLimit: 1          # rollout aborts when failures exceed 1 (2nd failure)
     successCondition: len(result) == 0 || result[0] <= 0.01
     provider:
       prometheus:
@@ -126,11 +127,11 @@ sre-progressive-canary/
 ### 1. Test Locally
 ```bash
 python -m venv .venv
-.venv\Scripts\activate        # Windows
+.venv\Scripts\activate      # Windows
 # source .venv/bin/activate   # Linux/macOS
 
 pip install -r requirements-dev.txt
-python -m pytest tests/
+python -m pytest test/
 ```
 
 ### 2. Run the Microservice Locally
@@ -200,7 +201,6 @@ Fault injection is per pod, so port-forwarding to `orders-preview` targets the c
 * The app must label its metrics with `version` (set from the `APP_VERSION` env/build arg).
 * Metric names in the AnalysisTemplate must match those exported by `app/main.py`.
 
----
 ## 🤝 Contributing
 
 Suggestions and pull requests are welcome.
@@ -211,9 +211,6 @@ Suggestions and pull requests are welcome.
 4. Push the branch: `git push origin feature/your-feature`
 5. Open a pull request
 
----
-
 ## 📄 License
 
 _Add a license (e.g. MIT) and include a `LICENSE` file._
-
