@@ -30,4 +30,4 @@ jobs:
 
       - name: Verify Docker image build
         run: |
-          docker build -f app/Dockerfile --build-arg APP_VERSION=v1.0.0 -t orders-service:test app/
+          docker build -f app/Dockerfile --build-arg APP_VERSION=v1.0.0 -t orders-service:test .
